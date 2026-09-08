@@ -59,6 +59,23 @@ test.describe('SauceDemo E-Commerce Automated Test Suite', () => {
     // Step 6: Assertion - Verify Order Complete Success Message
     const completeHeader = page.locator('.complete-header');
     await expect(completeHeader).toHaveText('Thank you for your order!');
+
+
   });
 
+
+  // Task 4: Product Sorting Test
+  test('User should be able to sort products', async ({ page }) => {
+    await page.goto('https://www.saucedemo.com/');
+    await page.locator('#user-name').fill('standard_user');
+    await page.locator('#password').fill('secret_sauce');
+    await page.locator('#login-button').click();
+
+    // Select 'Price (low to high)' option from dropdown
+    await page.locator('.product_sort_container').selectOption('lohi');
+
+    // Verify first item is Sauce Labs Onesie ($7.99)
+    const firstItemName = page.locator('.inventory_item_name').first();
+    await expect(firstItemName).toHaveText('Sauce Labs Onesie');
+  });
 });
